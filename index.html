@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Citizenship Education – Unit 3 Interactive Assessment</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    .amharic-text {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .speaking-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #4f46e5;
+      animation: pulseRing 1.5s infinite;
+    }
+    /* Custom scrollbar for question navigator */
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-bold shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 9 Citizenship Education</h1>
+          <p class="text-xs text-slate-500 font-medium">Unit 3: Constitution &amp; Constitutionalism (40 Items)</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Dedicated British Narrator & Teacher Dashboard -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Narrator Toggle & Replay Controls -->
+        <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+          <button id="narratorToggleBtn" onclick="toggleNarratorAuto()" title="Toggle Auto-Narration (British Female Voice)"
+            class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+            <svg id="speakerIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span class="hidden sm:inline">UK Narrator:</span>
+            <span id="narratorStatusText">ON</span>
+          </button>
+          <button id="replayAudioBtn" onclick="narrateCurrentContext()" title="Read Current Screen Aloud"
+            class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white hover:text-indigo-600 transition-all flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="hidden md:inline">Listen</span>
+          </button>
+        </div>
+
+        <!-- Teacher Dashboard Button -->
+        <button onclick="openTeacherModal()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition-all shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Custom Inline Alert Banner (No browser alert() used) -->
+    <div id="customAlert" class="hidden mb-6 rounded-2xl border p-4 flex items-start justify-between gap-3 transition-all shadow-sm">
+      <div class="flex items-start gap-3">
+        <span id="customAlertIcon" class="mt-0.5"></span>
+        <div>
+          <h4 id="customAlertTitle" class="text-sm font-bold"></h4>
+          <p id="customAlertMsg" class="text-xs sm:text-sm mt-0.5"></p>
+        </div>
+      </div>
+      <button onclick="hideAlert()" class="text-slate-400 hover:text-slate-600 p-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: WELCOME & STUDENT IDENTIFICATION SCREEN
+    ====================================================================== -->
+    <section id="welcomeSection" class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-700 via-blue-700 to-indigo-800 px-6 sm:px-10 py-8 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>Interactive Assessment</span>
+          <span>•</span>
+          <span>Bilingual Feedback (EN / አማርኛ)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Unit 3: Constitution and Constitutionalism</h2>
+        <p class="text-indigo-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+          Test your mastery of constitutions, fundamental constitutional principles, constitutionalism, and Ethiopia's constitutional experiences across 40 comprehensive items.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Student Identification Form -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Student Identification</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Please enter your full name and student ID number before starting the assessment.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Full Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentNameInput" placeholder="e.g., Abebe Kebede"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm sm:text-base" />
+            </div>
+
+            <div>
+              <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Student ID Number <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentIdInput" placeholder="e.g., G9-0421"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm sm:text-base" />
+            </div>
+          </div>
+
+          <!-- Voice Status Pill -->
+          <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-xs sm:text-sm font-medium text-slate-700">
+                Dedicated Narrator: <strong id="selectedVoiceLabel" class="text-indigo-700">British English Female</strong>
+              </span>
+            </div>
+            <button type="button" onclick="testNarratorVoice()" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline">
+              Test Voice
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <button id="startQuizBtn" onclick="startQuiz()"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2.5">
+              <span>Start Quiz</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Assessment Rules & Features Card -->
+        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700">Assessment Guidelines</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+              <span><strong>40 Comprehensive Items:</strong> Covers Lessons 3.1, 3.2, and 3.3 thoroughly.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+              <span><strong>Irreversible Instant Feedback:</strong> Once you click an option, your choice is locked, graded immediately, and the correct answer is highlighted.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+              <span><strong>Bilingual Explanations:</strong> Every item provides detailed feedback in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+              <span><strong>Navigation &amp; Email Report:</strong> Use Back, Skip/Jump Next, and submit your final graded score directly to your teacher.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: ACTIVE QUIZ INTERFACE
+    ====================================================================== -->
+    <section id="quizSection" class="hidden space-y-6">
+
+      <!-- Top Progress & Student Info Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm">
+            <span class="font-bold text-slate-900" id="displayStudentName">Student</span>
+            <span class="text-slate-400">|</span>
+            <span class="font-mono text-indigo-600 font-semibold" id="displayStudentId">ID</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Score: <span id="liveScoreCounter">0</span> / 40
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
+              Answered: <span id="answeredCounter">0</span> / 40
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="bg-gradient-to-r from-indigo-600 to-blue-500 h-full rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+
+        <!-- Quick Question Jump Grid (Collapsible / Scrollable) -->
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Question Navigator (Click to Jump)</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-500">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Skipped</span>
+            </div>
+          </div>
+          <div id="questionNavGrid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+            <!-- 40 pill buttons injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 transition-all">
+        <!-- Question Metadata Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="questionNumberBadge" class="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs sm:text-sm font-bold">
+              Question 1 of 40
+            </span>
+            <span id="lessonTagBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+              Lesson 3.1
+            </span>
+            <span id="lockStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+              </svg>
+              Answer Locked
+            </span>
+          </div>
+
+          <button onclick="readCurrentQuestion()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span>Read Question</span>
+          </button>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+          <!-- Question stem injected here -->
+        </h3>
+
+        <!-- Clickable Option Buttons Container -->
+        <div id="optionsContainer" class="grid gap-3.5">
+          <!-- Option buttons injected dynamically (1-row 4-col for short options, 2-row 2-col for long options) -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl border-2 p-5 sm:p-6 transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"></div>
+            <div class="flex-1 space-y-3">
+              <div>
+                <h4 id="feedbackHeading" class="text-base sm:text-lg font-extrabold"></h4>
+                <p id="feedbackSubheading" class="text-xs sm:text-sm font-medium mt-0.5"></p>
+              </div>
+
+              <!-- English Explanation -->
+              <div class="bg-white/80 rounded-xl p-4 border border-slate-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">Explanation (English)</div>
+                <p id="explanationEnglish" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+
+              <!-- Amharic Explanation -->
+              <div class="bg-white/80 rounded-xl p-4 border border-slate-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1 amharic-text">ማብራሪያ (አማርኛ)</div>
+                <p id="explanationAmharic" class="text-sm text-slate-800 leading-relaxed amharic-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls: Back, Jump Next / Skip, and Submit -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button id="backBtn" onclick="goPrevious()"
+          class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Back</span>
+        </button>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <button id="skipBtn" onclick="skipQuestion()"
+            class="px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center gap-2 transition-all">
+            <span>Skip</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <button id="nextBtn" onclick="goNext()"
+            class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-all">
+            <span>Jump Next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <button id="submitQuizBtn" onclick="submitQuiz()"
+            class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-emerald-200 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Submit Quiz</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: FINAL AUTO-GRADED RESULTS & EMAIL SUBMISSION
+    ====================================================================== -->
+    <section id="resultsSection" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 sm:px-10 py-8 text-white text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+            Assessment Completed &amp; Auto-Graded
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultStudentBanner">Student Score Summary</h2>
+          <p class="text-emerald-100 text-sm mt-1" id="resultIdBanner">ID: ---</p>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <!-- Score Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Final Score</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1" id="finalScoreText">0 / 40</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Percentage</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1" id="finalPercentText">0%</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Grade / Status</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1" id="finalGradeText">--</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Unanswered</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1" id="finalSkippedText">0</div>
+            </div>
+          </div>
+
+          <!-- Send Score via Email Action Card -->
+          <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-indigo-950">Send Official Score Report to Teacher</h3>
+              <p class="text-xs sm:text-sm text-indigo-800 mt-0.5">
+                Recipient: <span class="font-mono font-semibold underline">mesayferedegn2@gmail.com</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <button onclick="sendScoreViaEmail()"
+                class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-200 flex items-center justify-center gap-2 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Send Score via Email</span>
+              </button>
+              <button onclick="copyReportToClipboard()"
+                class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition-all">
+                Copy Summary
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <button onclick="openTeacherModal()"
+              class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition-all">
+              View Teacher Summary Dashboard
+            </button>
+            <button onclick="restartQuiz()"
+              class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all">
+              New Student Attempt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Item-by-Item Review Accordion -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Complete Item-by-Item Review &amp; Bilingual Explanations</h3>
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Populated on submission -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       TEACHER RESULTS SUMMARY DASHBOARD MODAL
+  ====================================================================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold">Teacher Summary Dashboard</h3>
+            <p class="text-xs text-slate-400">Unit 3 Assessment Records • Teacher Email: mesayferedegn2@gmail.com</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- Aggregate Stats -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Total Examinees</div>
+            <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Class Average</div>
+            <div id="dashAvgScore" class="text-2xl font-extrabold text-indigo-600 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Highest Score</div>
+            <div id="dashHighScore" class="text-2xl font-extrabold text-emerald-600 mt-1">0 / 40</div>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-bold">#</th>
+                  <th class="py-3 px-4 font-bold">Student Full Name</th>
+                  <th class="py-3 px-4 font-bold">ID Number</th>
+                  <th class="py-3 px-4 font-bold">Score</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Status</th>
+                  <th class="py-3 px-4 font-bold">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportTeacherCSV()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-all">
+          Export Results (CSV)
+        </button>
+        <button onclick="closeTeacherModal()"
+          class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition-all">
+          Close Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    Grade 9 Citizenship Education • Unit 3: Constitution and Constitutionalism • Interactive Self-Grading Assessment
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & 40-ITEM BILINGUAL QUESTION BANK
+  ====================================================================== -->
+  <script>
+    // Complete 40 Multiple-Choice Questions from Unit 3 with English & Amharic Explanations
+    const quizData = [
+      {
+        id: 1,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which term refers to the fundamental and supreme law of a state that defines the nature of government and the rights and duties of citizens?",
+        options: ["A. Constitution", "B. Proclamation", "C. Statute", "D. Decree"],
+        correct: 0,
+        explanationEn: "A constitution is the fundamental and supreme law of a state that underpins the existence of the state, defines the nature and functions of government, and outlines the rights and duties of citizens.",
+        explanationAm: "ሕገ-መንግሥት የአንድ ሀገር መሠረታዊ እና የበላይ ሕግ ሲሆን የመንግሥትን ባሕርይና ተግባር እንዲሁም የዜጎችን መብትና ግዴታ ይወስናል።"
+      },
+      {
+        id: 2,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "How is a written constitution best defined in terms of its structure and legal form?",
+        options: [
+          "A. A collection of unwritten customs and oral traditions passed down through generations",
+          "B. A codified single document in which fundamental rules and citizen rights are clearly laid down",
+          "C. A set of temporary administrative directives issued exclusively by local authorities",
+          "D. An unsystematic and imprecise body of judicial decisions and parliamentary conventions"
+        ],
+        correct: 1,
+        explanationEn: "A written constitution exists in a single, systematic, and codified document in which fundamental rules regarding the government and the rights and duties of citizens are clearly laid down.",
+        explanationAm: "የተጻፈ ሕገ-መንግሥት የመንግሥትን አወቃቀርና የዜጎችን መብትና ግዴታ በግልጽ፣ በተደራጀና በተቀናጀ መልኩ በአንድ ሰነድ ውስጥ አጠቃሎ የያዘ ነው።"
+      },
+      {
+        id: 3,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which of the following pairs of countries is cited as having an unwritten constitution?",
+        options: ["A. Ethiopia and USA", "B. India and France", "C. UK and Israel", "D. Brazil and Nigeria"],
+        correct: 2,
+        explanationEn: "While the majority of countries have written constitutions, a few states such as the United Kingdom (Britain) and Israel operate under unwritten constitutions based on customs, conventions, and scattered statutes.",
+        explanationAm: "አብዛኞቹ ሀገራት የተጻፈ ሕገ-መንግሥት ሲኖራቸው፣ ጥቂት ሀገራት ለምሳሌ ዩናይትድ ኪንግደም (ብሪታንያ) እና እስራኤል ያልተጻፈ ሕገ-መንግሥት ይጠቀማሉ።"
+      },
+      {
+        id: 4,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "What is the primary advantage of a written constitution over an unwritten constitution for ordinary citizens?",
+        options: [
+          "A. It can be amended instantaneously without following any legislative or special procedures",
+          "B. It eliminates the need for courts to interpret laws or protect human rights",
+          "C. It allows monarchs to exercise absolute power without any legal restrictions",
+          "D. It is easily accessible so citizens can read and learn about their guaranteed rights and duties"
+        ],
+        correct: 3,
+        explanationEn: "Because a written constitution is compiled in a single document available in libraries, bookshops, or online, citizens can easily access it to learn about their constitutional rights and duties.",
+        explanationAm: "የተጻፈ ሕገ-መንግሥት በአንድ ሰነድ ተዘጋጅቶ በቤተ-መጻሕፍት፣ በመጻሕፍት መደብርና በኢንተርኔት በቀላሉ ስለሚገኝ ዜጎች መብትና ግዴታቸውን በቀላሉ እንዲያውቁ ያስችላል።"
+      },
+      {
+        id: 5,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "What is considered the main disadvantage of a written constitution when compared to an unwritten one?",
+        options: [
+          "A. It is completely inaccessible to the general public and legal scholars",
+          "B. It tends to be rigid and is not as easy to improve or adapt to changing circumstances",
+          "C. It lacks clarity and precision regarding the basic structure of the government",
+          "D. It prevents citizens from knowing their constitutional obligations and duties"
+        ],
+        correct: 1,
+        explanationEn: "The main limitation of a written constitution is its rigidity; compared to an unwritten constitution, it is not easily amended or adapted to rapidly changing political and social circumstances.",
+        explanationAm: "የተጻፈ ሕገ-መንግሥት ዋነኛ ጉድለት ግትር (rigid) መሆኑ ሲሆን፣ ካልተጻፈ ሕገ-መንግሥት ጋር ሲነጻጸር ከተለዋዋጭ ሁኔታዎች ጋር ለማጣጣምና ለማሻሻል ቀላል አይደለም።"
+      },
+      {
+        id: 6,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which statement accurately describes an advantage of an unwritten constitution?",
+        options: [
+          "A. It exists in a single, systematic, and easily accessible codified book",
+          "B. It strictly prohibits any modifications to existing political customs and conventions",
+          "C. It is simple and suitable for making amendments or changing provisions as situations evolve",
+          "D. It provides a fixed list of human rights that citizens can easily purchase in bookshops"
+        ],
+        correct: 2,
+        explanationEn: "Because an unwritten constitution is uncodified and based on evolving customs and ordinary laws, it is flexible and simple to amend or update as new situations arise.",
+        explanationAm: "ያልተጻፈ ሕገ-መንግሥት በአንድ ሰነድ ያልተገደበ በመሆኑ እንደ አስፈላጊነቱ በቀላሉ ለማሻሻልና ድንጋጌዎችን ለመለወጥ ምቹ ነው።"
+      },
+      {
+        id: 7,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "On what basis are constitutions classified into rigid and flexible categories?",
+        options: ["A. Geographical size", "B. Economic system", "C. Religious affiliation", "D. Amendment procedure"],
+        correct: 3,
+        explanationEn: "Constitutions are classified as either rigid or flexible based on their amendment procedure—that is, how easy or difficult it is to modify, add, or repeal constitutional provisions.",
+        explanationAm: "ሕገ-መንግሥቶች ግትር (Rigid) እና ተለዋዋጭ (Flexible) ተብለው የሚከፋፈሉት ሕገ-መንግሥቱን ለማሻሻል በሚከተሉት የማሻሻያ ሥነ-ሥርዓት መሠረት ነው።"
+      },
+      {
+        id: 8,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "How does a rigid constitution differ from a flexible constitution regarding modifications?",
+        options: [
+          "A. A rigid constitution requires special or difficult procedures for amendment rather than ordinary legislative processes",
+          "B. A rigid constitution can be changed at any time by a simple resolution of local administrators",
+          "C. A rigid constitution is always unwritten and based entirely on historical legends and myths",
+          "D. A rigid constitution allows the executive branch to repeal fundamental rights without parliamentary approval"
+        ],
+        correct: 0,
+        explanationEn: "A rigid constitution (such as those of Ethiopia and the USA) cannot be amended in the same way as ordinary laws; it requires special, stringent amendment procedures.",
+        explanationAm: "ግትር ሕገ-መንግሥት (ለምሳሌ የኢትዮጵያና የአሜሪካ) እንደ ተራ ሕጎች በቀላሉ የሚሻሻል ሳይሆን ልዩ እና ጥብቅ የማሻሻያ ሥነ-ሥርዓቶችን ይጠይቃል።"
+      },
+      {
+        id: 9,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which of the following constitutions is an example of a flexible constitution?",
+        options: [
+          "A. The 1995 FDRE Constitution",
+          "B. The Constitution of the USA",
+          "C. The Constitution of Britain",
+          "D. The Constitution of Brazil"
+        ],
+        correct: 2,
+        explanationEn: "The Constitutions of Britain and Israel are classic examples of flexible constitutions because they can be amended through ordinary legislative processes without special procedures.",
+        explanationAm: "የብሪታንያ እና የእስራኤል ሕገ-መንግሥቶች ልዩ ሥነ-ሥርዓት ሳያስፈልጋቸው በመደበኛ የሕግ አወጣጥ ሂደት በቀላሉ ሊሻሻሉ ስለሚችሉ የተለዋዋጭ ሕገ-መንግሥት ምሳሌዎች ናቸው።"
+      },
+      {
+        id: 10,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "What distinguishes a federal constitution from a unitary constitution?",
+        options: [
+          "A. A federal constitution centralizes all political and administrative authority in the capital city",
+          "B. A federal constitution abolishes regional governments and establishes a single central legislature",
+          "C. A federal constitution relies exclusively on unwritten conventions rather than formal legal texts",
+          "D. A federal constitution distributes state power between the federal and regional governments"
+        ],
+        correct: 3,
+        explanationEn: "A federal constitution (like the 1995 FDRE Constitution) constitutionally divides and distributes state power between the central (federal) government and regional states.",
+        explanationAm: "ፌዴራላዊ ሕገ-መንግሥት (እንደ 1995 የኢፌዴሪ ሕገ-መንግሥት) የመንግሥት ሥልጣንን በፌዴራል እና በክልል መንግሥታት መካከል ያከፋፍላል።"
+      },
+      {
+        id: 11,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which country's constitution serves as an example of a unitary constitution that centralizes all state power?",
+        options: ["A. Britain", "B. Ethiopia", "C. United States", "D. Nigeria"],
+        correct: 0,
+        explanationEn: "Britain has a unitary constitution in which all sovereign state power is centralized in the national government, unlike federal states such as Ethiopia, the USA, and Nigeria.",
+        explanationAm: "ብሪታንያ አሐዳዊ (Unitary) ሕገ-መንግሥት ያላት ሀገር ስትሆን አጠቃላይ የመንግሥት ሥልጣን በማዕከላዊ መንግሥት እጅ የተጠቃለለ ነው።"
+      },
+      {
+        id: 12,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which fundamental constitutional principle states that the people are the ultimate source of power and government must rest on their consent?",
+        options: [
+          "A. Separation of powers",
+          "B. Popular sovereignty",
+          "C. Judicial review",
+          "D. Centralization of authority"
+        ],
+        correct: 1,
+        explanationEn: "Popular sovereignty means that the people are the ultimate source of supreme political power and that any legitimate government must be based on the consent of the governed.",
+        explanationAm: "ሕዝባዊ ሉዓላዊነት (Popular sovereignty) ማለት ሕዝብ የመጨረሻው የሥልጣን ባለቤት መሆኑንና መንግሥት በሕዝብ ይሁንታ ላይ መመሥረት እንዳለበት የሚገልጽ መርህ ነው።"
+      },
+      {
+        id: 13,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "What does the constitutional principle of 'limited government' require?",
+        options: [
+          "A. The government may exercise unlimited authority during times of economic growth",
+          "B. Government officials are exempt from following ordinary laws passed by parliament",
+          "C. The constitution should restrict citizens from participating in public affairs",
+          "D. The government must act strictly according to the powers and functions granted by the constitution"
+        ],
+        correct: 3,
+        explanationEn: "Limited government means that state power is not absolute; the government and its officials must operate strictly within the boundaries and functions authorized by the constitution.",
+        explanationAm: "ውስን መንግሥት (Limited government) ማለት የመንግሥት ሥልጣን በሕገ-መንግሥት የተገደበ መሆኑንና መንግሥት በሕገ-መንግሥቱ በተሰጠው ሥልጣንና ተግባር ብቻ መንቀሳቀስ እንዳለበት ያሳያል።"
+      },
+      {
+        id: 14,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Why does a constitution assign specific powers to the legislative, executive, and judiciary organs under the principle of separation of powers?",
+        options: [
+          "A. To establish a system of checks and balances among the branches of government",
+          "B. To ensure that the executive branch dominates both parliament and the courts",
+          "C. To eliminate cooperation and communication between different state institutions",
+          "D. To allow judges to write laws and enforce taxes without legislative consent"
+        ],
+        correct: 0,
+        explanationEn: "Separation of powers divides state responsibilities among the legislative, executive, and judicial branches so that each branch can check and balance the others, preventing concentration of power.",
+        explanationAm: "የሥልጣን ክፍፍል ሕግ አውጪ፣ ሕግ አስፈጻሚ እና ሕግ ተርጓሚ አካላት የየራሳቸው ተግባር እንዲኖራቸው በማድረግ እርስ በርስ የሚቆጣጠሩበትና ሚዛን የሚጠብቁበት ሥርዓት ይፈጥራል።"
+      },
+      {
+        id: 15,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "Which principle requires that every person, including those holding high government power, must act according to the law?",
+        options: ["A. Parliamentary supremacy", "B. Rule of law", "C. Executive privilege", "D. Traditional legitimacy"],
+        correct: 1,
+        explanationEn: "The rule of law dictates that no one is above the law—every citizen and every government official, regardless of rank or power, must obey and act according to the law.",
+        explanationAm: "የሕግ የበላይነት (Rule of law) ማንኛውም ሰው በሥልጣን ላይ ያሉ ባለሥልጣናትን ጨምሮ ከሕግ በታች መሆኑንና ሁሉም በሕግ መሠረት መመራት እንዳለበት የሚደነግግ መርህ ነው።"
+      },
+      {
+        id: 16,
+        lesson: "Lesson 3.1: Understanding Constitution",
+        question: "How are the constitutional principles of transparency and accountability differentiated?",
+        options: [
+          "A. Transparency applies only to citizens, whereas accountability applies only to foreign diplomats",
+          "B. Transparency means keeping state secrets hidden, whereas accountability means avoiding public scrutiny",
+          "C. Transparency means official actions are open to the public, whereas accountability means officials are held responsible for failures in duty",
+          "D. Transparency refers to voting in elections, whereas accountability refers to paying annual income taxes"
+        ],
+        correct: 2,
+        explanationEn: "Transparency requires that government conducts and decisions be open and accessible to the public, whereas accountability means public officials are held answerable and responsible for any failure in their official duties.",
+        explanationAm: "ግልጽነት (Transparency) የመንግሥት ባለሥልጣናት አሠራር ለሕዝብ ግልጽ መሆንን ሲያመለክት፣ ተጠያቂነት (Accountability) ደግሞ ባለሥልጣናት ለሚፈጽሙት የሥራ ጉድለት ተጠያቂ መሆናቸውን ያሳያል።"
+      },
+      {
+        id: 17,
+        lesson: "Lesson 3.2: Understanding Constitutionalism",
+        question: "What does the concept of 'constitutionalism' fundamentally refer to?",
+        options: ["A. Drafting a constitution", "B. Abolishing all laws", "C. Expanding state power", "D. Limited government by law"],
+        correct: 3,
+        explanationEn: "Constitutionalism refers to a system of governance that is bound by and acts strictly according to the supreme law—in essence, a limited government by law.",
+        explanationAm: "ሕገ-መንግሥታዊነት (Constitutionalism) ማለት በበላይ ሕግ ላይ የተመሠረተና በሕግ የተገደበ የመንግሥት አስተዳደር ሥርዓት ማለት ነው።"
+      },
+      {
+        id: 18,
+        lesson: "Lesson 3.2: Understanding Constitutionalism",
+        question: "Why does the mere existence of a written constitution NOT automatically guarantee the existence of constitutionalism?",
+        options: [
+          "A. Constitutionalism requires the actual implementation of constitutional principles and limits on government power in practice",
+          "B. A written constitution is only valid if it has been approved by international organizations",
+          "C. Constitutionalism can only exist in countries that have an unwritten and flexible constitution",
+          "D. Constitutions are meant to be symbolic documents rather than binding legal frameworks"
+        ],
+        correct: 0,
+        explanationEn: "Constitutionalism goes beyond simply having a written text; it demands the real, practical implementation of constitutional limits, human rights, good governance, and the rule of law.",
+        explanationAm: "ሕገ-መንግሥት መኖሩ ብቻውን ሕገ-መንግሥታዊነትን አያረጋግጥም፤ ሕገ-መንግሥታዊነት የሕገ-መንግሥቱ መርሆዎችና የመንግሥት ሥልጣን ገደቦች በተግባር መተርጎማቸውን ይጠይቃል።"
+      },
+      {
+        id: 19,
+        lesson: "Lesson 3.2: Understanding Constitutionalism",
+        question: "How does constitutionalism contribute to the realization of citizens' human rights?",
+        options: [
+          "A. By granting the ruling party the authority to suspend rights whenever convenient",
+          "B. By preventing tyranny and ensuring the government acts according to supreme law to protect liberty",
+          "C. By restricting fundamental freedoms solely to government officials and lawmakers",
+          "D. By replacing legal protections with informal customs and royal decrees"
+        ],
+        correct: 1,
+        explanationEn: "Constitutionalism prevents tyranny and arbitrary rule by requiring the government to obey the supreme law, thereby guaranteeing the inviolable and inalienable human rights and liberties of citizens.",
+        explanationAm: "ሕገ-መንግሥታዊነት አምባገነንነትን በመከላከልና መንግሥት በበላይ ሕግ እንዲመራ በማድረግ የዜጎች ሰብዓዊ መብቶችና ነጻነቶች በተግባር እንዲከበሩ ያደርጋል።"
+      },
+      {
+        id: 20,
+        lesson: "Lesson 3.2: Understanding Constitutionalism",
+        question: "In what way does constitutionalism control the abuse and misuse of government power?",
+        options: [
+          "A. It allows officials to use arbitrary judgment when dealing with political opponents",
+          "B. It removes all legal boundaries from the executive branch during national emergencies",
+          "C. It checks whether government acts are legitimate and provides institutional safeguards against abuse",
+          "D. It transfers all judicial powers directly to the head of state and cabinet ministers"
+        ],
+        correct: 2,
+        explanationEn: "Constitutionalism verifies whether government actions are legitimate and whether public officials perform their duties within the law, establishing institutional safeguards against the abuse of power.",
+        explanationAm: "ሕገ-መንግሥታዊነት የመንግሥት ድርጊቶች ሕጋዊ መሆናቸውን በመፈተሽና ተቋማዊ መከላከያዎችን በመዘርጋት ባለሥልጣናት ሥልጣናቸውን ያለአግባብ እንዳይጠቀሙ ይቆጣጠራል።"
+      },
+      {
+        id: 21,
+        lesson: "Lesson 3.2: Understanding Constitutionalism",
+        question: "What is the relationship between constitutionalism and the prevalence of the rule of law?",
+        options: [
+          "A. Constitutionalism promotes rule by arbitrary decree over established legal standards",
+          "B. Constitutionalism exempts senior public officials from observing limits on their authority",
+          "C. Constitutionalism allows citizens to ignore laws that limit their personal freedom",
+          "D. Constitutionalism serves as a foundation for rule of law by requiring both citizens and officials to obey legal limits"
+        ],
+        correct: 3,
+        explanationEn: "Constitutionalism is the foundation of the rule of law; it rejects arbitrary judgment and requires citizens to respect legal boundaries while compelling officials to observe limits on their power.",
+        explanationAm: "ሕገ-መንግሥታዊነት ለሕግ የበላይነት መሠረት ሲሆን ዜጎች የነጻነታቸውን ገደብ እንዲያከብሩና ባለሥልጣናትም የሥልጣናቸውን ወሰን እንዲጠብቁ ያስገድዳል።"
+      },
+      {
+        id: 22,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Until what year did Ethiopia rely on traditional or unwritten constitutions?",
+        options: ["A. 1931", "B. 1955", "C. 1974", "D. 1987"],
+        correct: 0,
+        explanationEn: "Ethiopia governed through traditional, unwritten constitutional documents until Emperor Haile Selassie I introduced the country's first written constitution in 1931.",
+        explanationAm: "ኢትዮጵያ እስከ 1931 ዓ.ም (እ.ኤ.አ) ቀዳማዊ ኃይለ ሥላሴ የመጀመሪያውን የተጻፈ ሕገ-መንግሥት እስካወጡበት ጊዜ ድረስ በባሕላዊና ባልተጻፉ ሕገ-መንግሥቶች ትተዳደር ነበር።"
+      },
+      {
+        id: 23,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "What was the primary characteristic of Ethiopia's pre-1931 traditional constitutional experiences?",
+        options: [
+          "A. Strong protection of universal human rights and democratic elections",
+          "B. Dominance of myths and legends used to legitimize the absolute rule of monarchs",
+          "C. Strict separation of powers between independent legislative and judicial branches",
+          "D. Implementation of a federal state structure with autonomous regional administrations"
+        ],
+        correct: 1,
+        explanationEn: "Pre-1931 traditional constitutional documents were characterized by myths and legends designed to legitimize the divine authority of monarchs rather than protect citizens' basic rights.",
+        explanationAm: "ከ1931 በፊት የነበሩ ባሕላዊ ሕገ-መንግሥቶች የዜጎችን መብት ከማስከበር ይልቅ ለነገሥታቱ ፍጹማዊ ሥልጣን ሕጋዊነት ለመስጠት በአፈ-ታሪኮችና በሃይማኖታዊ ትውፊቶች ላይ የተመሠረቱ ነበሩ።"
+      },
+      {
+        id: 24,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "How did the traditional document 'Kibre Negest' (Glory of Kings) justify the rule of Ethiopian monarchs?",
+        options: [
+          "A. By stating that kings were elected directly by ordinary citizens every five years",
+          "B. By arguing that royal authority came from written international treaties",
+          "C. By claiming that Ethiopian monarchs derived their power to rule directly from God",
+          "D. By establishing a secular republic based on popular sovereignty and equality"
+        ],
+        correct: 2,
+        explanationEn: "The Kibre Negest (Glory of Kings) justified the legitimacy of Ethiopian emperors by asserting that their authority to rule was derived directly from God.",
+        explanationAm: "ክብረ ነገሥት የኢትዮጵያ ነገሥታት የመግዛት ሥልጣናቸውን በቀጥታ ከእግዚአብሔር እንዳገኙ በመግለጽ የንጉሣዊ አገዛዝን ሕጋዊነት ያጸና ነበር።"
+      },
+      {
+        id: 25,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "According to the 'Fetha Negest' (Law of Kings), how was challenging the authority of the king viewed?",
+        options: [
+          "A. As a protected constitutional right of every free citizen",
+          "B. As a minor administrative offense punishable by a small fine",
+          "C. As a necessary step toward establishing parliamentary democracy",
+          "D. As equivalent to challenging or rebelling against one's creator, God"
+        ],
+        correct: 3,
+        explanationEn: "The Fetha Negest (Law of Kings) reinforced royal authority by teaching that challenging or rebelling against the king was equivalent to rebelling against God, one's creator.",
+        explanationAm: "ፍትሐ ነገሥት የንጉሡን ሥልጣን መቃወም ወይም ማመጽ ፈጣሪን (እግዚአብሔርን) እንደ መቃወም ይቆጠራል በማለት የንጉሡን ሥልጣን ያጠናክር ነበር።"
+      },
+      {
+        id: 26,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which 19th-century Ethiopian document served as an administrative and protocol directive of the government?",
+        options: ["A. Sirate Mengist", "B. Kibre Negest", "C. Fetha Negest", "D. Transitional Charter"],
+        correct: 0,
+        explanationEn: "Sirate Mengist, which emerged in the 19th century, served as an important administrative and court protocol directive for the Ethiopian government.",
+        explanationAm: "ሥርዓተ መንግሥት በ19ኛው ክፍለ ዘመን የወጣ ሲሆን የመንግሥት አስተዳደራዊና የቤተ-መንግሥት ሥነ-ሥርዓት መመሪያ ሆኖ ያገለግል ነበር።"
+      },
+      {
+        id: 27,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "What were the two main motivations behind Emperor Haile Selassie I's introduction of the 1931 written constitution?",
+        options: [
+          "A. To abolish the monarchy and introduce multi-party parliamentary elections",
+          "B. To present Ethiopia as a modern state externally and consolidate royal power over local nobilities internally",
+          "C. To establish a federal system and grant self-determination to all nations and nationalities",
+          "D. To separate state and religion and recognize the fundamental human rights of all citizens"
+        ],
+        correct: 1,
+        explanationEn: "Emperor Haile Selassie I promulgated the July 16, 1931 constitution to project Ethiopia as a modern, civilized nation to the outside world and to centralize his absolute power over regional nobility.",
+        explanationAm: "ቀዳማዊ ኃይለ ሥላሴ የ1931ን ሕገ-መንግሥት ያወጡት በውጭው ዓለም ኢትዮጵያን እንደ ዘመናዊ ሀገር ለማሳየትና በሀገር ውስጥ ደግሞ የንጉሡን ፍጹማዊ ሥልጣን በመኳንንቱ ላይ ለማጠናከር ነበር።"
+      },
+      {
+        id: 28,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "How many chapters and articles were contained in Ethiopia's first written constitution of 1931?",
+        options: [
+          "A. 8 chapters, 131 articles",
+          "B. 7 chapters, 119 articles",
+          "C. 7 chapters, 55 articles",
+          "D. 11 chapters, 106 articles"
+        ],
+        correct: 2,
+        explanationEn: "Ethiopia's first written constitution of 1931 was structured into 7 chapters and 55 articles.",
+        explanationAm: "የኢትዮጵያ የመጀመሪያው የተጻፈ የ1931 ሕገ-መንግሥት 7 ምዕራፎች እና 55 አንቀጾች ነበሩት።"
+      },
+      {
+        id: 29,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which internal and external factors primarily led to the revision of the Ethiopian constitution in 1955?",
+        options: [
+          "A. The overthrow of the Derg regime and the adoption of a free-market economy",
+          "B. The rise of the 1974 revolution and the introduction of secularism",
+          "C. The signing of the Transitional Charter and the establishment of the House of Federation",
+          "D. The 1935 Italian invasion of Ethiopia and the 1952 federation of Eritrea with Ethiopia"
+        ],
+        correct: 3,
+        explanationEn: "The 1955 Revised Constitution was prompted internally by the interruption caused by the 1935 Italian invasion and externally by the 1952 federation of Eritrea with Ethiopia.",
+        explanationAm: "የ1955 የተሻሻለው ሕገ-መንግሥት እንዲወጣ ምክንያት የሆኑት በውስጥ በ1935 የጣሊያን ወረራ የፈጠረው መቋረጥ ሲሆን በውጭ ደግሞ በ1952 ኤርትራ ከኢትዮጵያ ጋር በፌዴሬሽን መቀላቀሏ ነው።"
+      },
+      {
+        id: 30,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "How many chapters and articles did the 1955 Revised Constitution of Ethiopia contain?",
+        options: [
+          "A. 8 chapters, 131 articles",
+          "B. 7 chapters, 55 articles",
+          "C. 7 chapters, 119 articles",
+          "D. 11 chapters, 106 articles"
+        ],
+        correct: 0,
+        explanationEn: "The 1955 Revised Constitution expanded the legal text to 8 chapters and 131 articles, though it continued to uphold the unrestricted authority of the Emperor.",
+        explanationAm: "የ1955 የተሻሻለው ሕገ-መንግሥት 8 ምዕራፎች እና 131 አንቀጾች ነበሩት።"
+      },
+      {
+        id: 31,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which period in Ethiopian political history is referred to as a 'constitutional vacuum' or 'lacuna'?",
+        options: ["A. 1931 to 1955", "B. 1974 to 1987", "C. 1991 to 1995", "D. 1952 to 1974"],
+        correct: 1,
+        explanationEn: "The period from 1974 to 1987 is known as a constitutional vacuum (lacuna) in Ethiopian political history because the Derg regime governed without a formal constitution.",
+        explanationAm: "ከ1974 እስከ 1987 ዓ.ም (እ.ኤ.አ) ያለው ጊዜ ደርግ ያለ ሕገ-መንግሥት ሀገሪቱን የመራበት ወቅት በመሆኑ 'የሕገ-መንግሥት ክፍተት' (Constitutional vacuum) በመባል ይታወቃል።"
+      },
+      {
+        id: 32,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Why was the period between 1974 and 1987 described as a constitutional vacuum in Ethiopia?",
+        options: [
+          "A. Because the country had too many conflicting written constitutions operating simultaneously",
+          "B. Because Ethiopia was governed directly by foreign colonial administrators during those years",
+          "C. Because the Derg regime ruled through decrees and proclamations without a formal constitution",
+          "D. Because the 1955 Revised Constitution remained fully active without any interruption"
+        ],
+        correct: 2,
+        explanationEn: "After overthrowing the monarchy in 1974, the Derg suspended the constitution and ruled through military decrees and proclamations lacking constitutional status until 1987.",
+        explanationAm: "በ1974 ንጉሣዊውን ሥርዓት ካስወገደ በኋላ የደርግ ወታደራዊ መንግሥት እስከ 1987 ድረስ ሕገ-መንግሥታዊ ዕውቅና በሌላቸው አዋጆችና ድንጋጌዎች ይገዛ ስለነበር ወቅቱ የሕገ-መንግሥት ክፍተት ይባላል።"
+      },
+      {
+        id: 33,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which two major political changes were introduced for the first time in Ethiopia by the 1987 PDRE Constitution?",
+        options: [
+          "A. A federal state structure and a two-house parliamentary system",
+          "B. Absolute monarchy and divine right of kingship",
+          "C. Multi-party democracy and private ownership of all natural resources",
+          "D. A republican form of government and secularism (separation of state and religion)"
+        ],
+        correct: 3,
+        explanationEn: "The 1987 PDRE Constitution replaced the centuries-old monarchy with a republican form of government and introduced secularism (separation of state and religion) for the first time in Ethiopia.",
+        explanationAm: "የ1987 የኢሕዲሪ (PDRE) ሕገ-መንግሥት ለመጀመሪያ ጊዜ ንጉሣዊውን አገዛዝ በሪፐብሊካዊ የመንግሥት ሥርዓት የቀየረ ሲሆን የመንግሥትና የሃይማኖት መለያየትን (Secularism) አስተዋውቋል።"
+      },
+      {
+        id: 34,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "How many chapters and articles made up the 1987 Constitution of the People's Democratic Republic of Ethiopia (PDRE)?",
+        options: [
+          "A. 7 chapters, 119 articles",
+          "B. 7 chapters, 55 articles",
+          "C. 8 chapters, 131 articles",
+          "D. 11 chapters, 106 articles"
+        ],
+        correct: 0,
+        explanationEn: "The 1987 PDRE Constitution consisted of 7 chapters and 119 articles.",
+        explanationAm: "የ1987 የኢትዮጵያ ሕዝባዊ ዴሞክራሲያዊ ሪፐብሊክ (PDRE) ሕገ-መንግሥት 7 ምዕራፎች እና 119 አንቀጾች ነበሩት።"
+      },
+      {
+        id: 35,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "What key provisions characterized the 1991 Transitional Charter of Ethiopia?",
+        options: [
+          "A. It contained 131 articles and restored the hereditary authority of the Imperial crown",
+          "B. It was a short 20-article document recognizing freedom, equal rights, and self-determination of nationalities",
+          "C. It established a unitary state and banned the recognition of cultural and linguistic diversity",
+          "D. It served as a permanent constitution for thirty years without any subsequent replacement"
+        ],
+        correct: 1,
+        explanationEn: "Introduced in May 1991 after the fall of the Derg, the Transitional Charter was a concise 20-article document that governed until 1995 and recognized human rights, freedom, equal rights, and self-determination of all nationalities.",
+        explanationAm: "በ1991 የወጣው የሽግግር ወቅት ቻርተር 20 አንቀጾች ብቻ የነበሩት አጭር ሰነድ ሲሆን የሰብዓዊ መብቶችን፣ ነጻነትን፣ እኩልነትንና የብሔረሰቦችን የራስን ዕድል በራስ የመወሰን መብት ዕውቅና ሰጥቷል።"
+      },
+      {
+        id: 36,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which major structural innovations were introduced by the 1995 FDRE Constitution?",
+        options: [
+          "A. A unitary monarchy and a single-chamber advisory council appointed by the emperor",
+          "B. Military rule by decree and the abolition of regional self-administration",
+          "C. A federal state structure, parliamentary democracy, and a two-house parliament",
+          "D. An unwritten constitutional system based on traditional royal chronicles"
+        ],
+        correct: 2,
+        explanationEn: "Adopted in December 1995, the FDRE Constitution introduced a federal state structure for the first time, established parliamentary democracy, and created a bicameral parliament.",
+        explanationAm: "የ1995 የኢፌዴሪ ሕገ-መንግሥት ለመጀመሪያ ጊዜ ፌዴራላዊ የመንግሥት አወቃቀርን፣ ፓርላሜንታዊ ዴሞክራሲን እና ባለሁለት ምክር ቤት ፓርላማን አስተዋውቋል።"
+      },
+      {
+        id: 37,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which two bodies comprise the bicameral parliament established under the 1995 FDRE Constitution?",
+        options: [
+          "A. Senate and Congress",
+          "B. Lords and Commons",
+          "C. Council and Assembly",
+          "D. House of Federation and House of Peoples' Representatives"
+        ],
+        correct: 3,
+        explanationEn: "The 1995 FDRE Constitution established a two-house parliament consisting of the House of Federation and the House of Peoples' Representatives.",
+        explanationAm: "የ1995 የኢፌዴሪ ሕገ-መንግሥት የፌዴሬሽን ምክር ቤት እና የሕዝብ ተወካዮች ምክር ቤት የተባሉ ሁለት የፓርላማ ምክር ቤቶችን አቋቁሟል።"
+      },
+      {
+        id: 38,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "How is the 1995 FDRE Constitution structurally organized?",
+        options: [
+          "A. Preamble, 11 chapters, 106 articles",
+          "B. Preamble, 7 chapters, 55 articles",
+          "C. Preamble, 8 chapters, 131 articles",
+          "D. Preamble, 7 chapters, 119 articles"
+        ],
+        correct: 0,
+        explanationEn: "The 1995 FDRE Constitution consists of a Preamble followed by 11 chapters and 106 articles.",
+        explanationAm: "የ1995 የኢፌዴሪ ሕገ-መንግሥት መግቢያ (Preamble)፣ 11 ምዕራፎች እና 106 አንቀጾች አሉት።"
+      },
+      {
+        id: 39,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Under which article of the 1995 FDRE Constitution is the principle of 'Secularism' (separation of state and religion) enshrined?",
+        options: ["A. Article 8", "B. Article 11", "C. Article 9", "D. Article 12"],
+        correct: 1,
+        explanationEn: "In the 1995 FDRE Constitution, Article 11 establishes Secularism (the separation of state and religion), ensuring there is no state religion and neither interferes in the affairs of the other.",
+        explanationAm: "በ1995 የኢፌዴሪ ሕገ-መንግሥት አንቀጽ 11 መሠረት መንግሥትና ሃይማኖት የተለያዩ መሆናቸውንና መንግሥታዊ ሃይማኖት እንደማይኖር ተደንግጓል።"
+      },
+      {
+        id: 40,
+        lesson: "Lesson 3.3: Constitutional Experiences of Ethiopia",
+        question: "Which of the following correctly pairs a fundamental constitutional principle of the 1995 FDRE Constitution with its corresponding article?",
+        options: [
+          "A. Popular sovereignty – Article 12",
+          "B. Transparency and accountability – Article 8",
+          "C. Supremacy of the Constitution – Article 9",
+          "D. Respecting human and democratic rights – Article 11"
+        ],
+        correct: 2,
+        explanationEn: "In the 1995 FDRE Constitution: Article 8 is Popular Sovereignty, Article 9 is Supremacy of the Constitution, Article 10 is Human and Democratic Rights, Article 11 is Secularism, and Article 12 is Conduct and Accountability of Government.",
+        explanationAm: "በ1995 የኢፌዴሪ ሕገ-መንግሥት መሠረት፡ አንቀጽ 8 ሕዝባዊ ሉዓላዊነት፣ አንቀጽ 9 የሕገ-መንግሥቱ የበላይነት፣ አንቀጽ 10 ሰብዓዊና ዴሞክራሲያዊ መብቶች፣ አንቀጽ 11 የመንግሥትና የሃይማኖት መለያየት፣ እንዲሁም አንቀጽ 12 የመንግሥት አሠራር ግልጽነትና ተጠያቂነት ናቸው።"
+      }
+    ];
+
+    // Application State
+    let studentName = "";
+    let studentId = "";
+    let currentIndex = 0;
+    // userAnswers[i] = null (unanswered), or integer 0..3 (locked answer)
+    let userAnswers = new Array(quizData.length).fill(null);
+    // skippedStatus[i] = boolean
+    let skippedStatus = new Array(quizData.length).fill(false);
+    // In-memory teacher dashboard records
+    let teacherRecords = [];
+
+    // Dedicated Narrator State (British Female Voice)
+    let narratorEnabled = true;
+    let britishFemaleVoice = null;
+
+    // Initialize Speech Synthesis & Select British Female Voice
+    function initBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      // Priority list for authentic British English Female voices across browsers/OS
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Libby Online (Natural) - English (United Kingdom)',
+        'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+        'Microsoft Hazel - English (United Kingdom)',
+        'Microsoft Susan - English (United Kingdom)',
+        'Hazel',
+        'Serena',
+        'Kate',
+        'Stephanie',
+        'Fiona'
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match) {
+          britishFemaleVoice = match;
+          break;
+        }
+      }
+
+      // Fallback: Any en-GB voice that isn't explicitly male
+      if (!britishFemaleVoice) {
+        britishFemaleVoice = voices.find(v =>
+          (v.lang === 'en-GB' || v.lang === 'en_GB') &&
+          !/(male|daniel|george|ryan|arthur|oliver)/i.test(v.name)
+        ) || voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') || voices[0];
+      }
+
+      const label = document.getElementById('selectedVoiceLabel');
+      if (label && britishFemaleVoice) {
+        label.textContent = britishFemaleVoice.name;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initBritishFemaleVoice;
+      initBritishFemaleVoice();
+    }
+
+    function speakText(text) {
+      if (!narratorEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!britishFemaleVoice) initBritishFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (britishFemaleVoice) {
+        utterance.voice = britishFemaleVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.08; // Gentle, articulate British female pitch
+
+      const toggleBtn = document.getElementById('narratorToggleBtn');
+      utterance.onstart = () => toggleBtn.classList.add('speaking-ring');
+      utterance.onend = () => toggleBtn.classList.remove('speaking-ring');
+      utterance.onerror = () => toggleBtn.classList.remove('speaking-ring');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleNarratorAuto() {
+      narratorEnabled = !narratorEnabled;
+      const btn = document.getElementById('narratorToggleBtn');
+      const statusText = document.getElementById('narratorStatusText');
+      if (narratorEnabled) {
+        btn.classList.remove('bg-slate-300', 'text-slate-700');
+        btn.classList.add('bg-indigo-600', 'text-white');
+        statusText.textContent = 'ON';
+        speakText("British narrator activated.");
+      } else {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('bg-indigo-600', 'text-white', 'speaking-ring');
+        btn.classList.add('bg-slate-300', 'text-slate-700');
+        statusText.textContent = 'OFF';
+      }
+    }
+
+    function testNarratorVoice() {
+      const prev = narratorEnabled;
+      narratorEnabled = true;
+      speakText("Hello! Welcome to Grade 9 Citizenship Education, Unit 3: Constitution and Constitutionalism. I will be your dedicated narrator today.");
+      narratorEnabled = prev;
+    }
+
+    function readCurrentQuestion() {
+      const item = quizData[currentIndex];
+      const cleanOptions = item.options.map(opt => opt.replace(/^([A-D])\.\s*/, 'Option $1: ')).join('. ');
+      const textToRead = `Question ${item.id}. ${item.question}. ${cleanOptions}`;
+      const prev = narratorEnabled;
+      narratorEnabled = true;
+      speakText(textToRead);
+      narratorEnabled = prev;
+    }
+
+    function narrateCurrentContext() {
+      if (!document.getElementById('welcomeSection').classList.contains('hidden')) {
+        testNarratorVoice();
+      } else if (!document.getElementById('quizSection').classList.contains('hidden')) {
+        readCurrentQuestion();
+      } else if (!document.getElementById('resultsSection').classList.contains('hidden')) {
+        const score = calculateScore();
+        const prev = narratorEnabled;
+        narratorEnabled = true;
+        speakText(`Assessment complete for ${studentName}. You scored ${score} out of 40.`);
+        narratorEnabled = prev;
+      }
+    }
+
+    // Custom Alert Banner Helpers (Replaces browser alert())
+    function showAlert(title, message, type = 'error') {
+      const box = document.getElementById('customAlert');
+      const titleEl = document.getElementById('customAlertTitle');
+      const msgEl = document.getElementById('customAlertMsg');
+      const iconEl = document.getElementById('customAlertIcon');
+
+      box.className = 'mb-6 rounded-2xl border p-4 flex items-start justify-between gap-3 transition-all shadow-sm';
+      if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        box.classList.add('bg-indigo-50', 'border-indigo-200', 'text-indigo-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      document.getElementById('customAlert').classList.add('hidden');
+    }
+
+    // Start Quiz Validation & Initialization
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+
+      if (!nameVal || !idVal) {
+        showAlert(
+          "Identification Required",
+          "Please enter both your Full Name and Student ID Number before starting the quiz.",
+          "error"
+        );
+        speakText("Please enter both your full name and student ID number before starting the quiz.");
+        return;
+      }
+
+      hideAlert();
+      studentName = nameVal;
+      studentId = idVal;
+
+      document.getElementById('displayStudentName').textContent = studentName;
+      document.getElementById('displayStudentId').textContent = `ID: ${studentId}`;
+
+      document.getElementById('welcomeSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+
+      buildNavigatorGrid();
+      renderQuestion(0, true);
+    }
+
+    // Build 40-Button Navigator Grid
+    function buildNavigatorGrid() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `nav-pill-${idx}`;
+        btn.textContent = item.id;
+        btn.onclick = () => renderQuestion(idx, true);
+        btn.className = 'h-7 rounded-lg text-xs font-bold border transition-all flex items-center justify-center';
+        grid.appendChild(btn);
+      });
+      updateNavigatorStyles();
+    }
+
+    function updateNavigatorStyles() {
+      quizData.forEach((item, idx) => {
+        const btn = document.getElementById(`nav-pill-${idx}`);
+        if (!btn) return;
+        btn.className = 'h-7 rounded-lg text-xs font-bold border transition-all flex items-center justify-center ';
+
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === item.correct) {
+            btn.className += 'bg-emerald-500 text-white border-emerald-600';
+          } else {
+            btn.className += 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (skippedStatus[idx]) {
+          btn.className += 'bg-amber-400 text-slate-900 border-amber-500';
+        } else {
+          btn.className += 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        }
+
+        if (idx === currentIndex) {
+          btn.className += ' ring-2 ring-indigo-600 ring-offset-1 scale-105';
+        }
+      });
+    }
+
+    // Determine whether options are short (single row) or long (two rows)
+    function areOptionsShort(options) {
+      const maxLen = Math.max(...options.map(o => o.length));
+      const totalLen = options.reduce((sum, o) => sum + o.length, 0);
+      return maxLen <= 26 && totalLen <= 95;
+    }
+
+    // Render Question at given index
+    function renderQuestion(index, shouldNarrate = false) {
+      currentIndex = index;
+      const item = quizData[index];
+      const chosen = userAnswers[index];
+      const isLocked = chosen !== null;
+
+      // Update headers & counters
+      document.getElementById('questionNumberBadge').textContent = `Question ${item.id} of ${quizData.length}`;
+      document.getElementById('lessonTagBadge').textContent = item.lesson;
+      document.getElementById('questionText').textContent = item.question;
+
+      const lockBadge = document.getElementById('lockStatusBadge');
+      if (isLocked) {
+        lockBadge.classList.remove('hidden');
+        lockBadge.classList.add('inline-flex');
+      } else {
+        lockBadge.classList.add('hidden');
+        lockBadge.classList.remove('inline-flex');
+      }
+
+      // Update Progress Bar & Live Score
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const currentScore = calculateScore();
+      document.getElementById('liveScoreCounter').textContent = currentScore;
+      document.getElementById('answeredCounter').textContent = answeredCount;
+      document.getElementById('progressBarFill').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+      // Render Clickable Option Buttons (Single row for short options, Two rows for long options)
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      if (areOptionsShort(item.options)) {
+        optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
+      } else {
+        optionsContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+      }
+
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked; // Irreversible once answered!
+        btn.onclick = () => handleOptionSelect(optIdx);
+
+        // Extract letter prefix (A, B, C, D) and option body
+        const match = optText.match(/^([A-D])\.\s*(.*)$/);
+        const letter = match ? match[1] : String.fromCharCode(65 + optIdx);
+        const label = match ? match[2] : optText;
+
+        let baseClasses = 'group text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ';
+        let badgeClasses = 'w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 transition-colors ';
+
+        if (!isLocked) {
+          baseClasses += 'bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 cursor-pointer shadow-sm active:scale-[0.99]';
+          badgeClasses += 'bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white';
+        } else {
+          // Locked state: highlight correct answer in green, wrong selected answer in red
+          if (optIdx === item.correct) {
+            baseClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm cursor-not-allowed';
+            badgeClasses += 'bg-emerald-600 text-white';
+          } else if (optIdx === chosen && chosen !== item.correct) {
+            baseClasses += 'bg-rose-50 border-rose-500 text-rose-950 cursor-not-allowed';
+            badgeClasses += 'bg-rose-600 text-white';
+          } else {
+            baseClasses += 'bg-slate-50/70 border-slate-200 text-slate-400 opacity-75 cursor-not-allowed';
+            badgeClasses += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-1 flex-1">${label}</span>
+          ${isLocked && optIdx === item.correct ? `
+            <span class="shrink-0 mt-1 text-emerald-600" title="Correct Answer">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>` : ''}
+          ${isLocked && optIdx === chosen && chosen !== item.correct ? `
+            <span class="shrink-0 mt-1 text-rose-600" title="Your Incorrect Choice">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>` : ''}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback & Bilingual Explanation Display
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (isLocked) {
+        const isCorrect = chosen === item.correct;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50/70', 'border-emerald-300', 'bg-rose-50/70', 'border-rose-300');
+
+        const fIcon = document.getElementById('feedbackIcon');
+        const fHead = document.getElementById('feedbackHeading');
+        const fSub = document.getElementById('feedbackSubheading');
+
+        if (isCorrect) {
+          feedbackBox.classList.add('bg-emerald-50/70', 'border-emerald-300');
+          fIcon.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+          fIcon.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          fHead.className = 'text-base sm:text-lg font-extrabold text-emerald-900';
+          fHead.textContent = 'Correct! Well done.';
+          fSub.className = 'text-xs sm:text-sm font-medium text-emerald-700 mt-0.5';
+          fSub.textContent = `You selected ${item.options[chosen]}. Your response is locked.`;
+        } else {
+          feedbackBox.classList.add('bg-rose-50/70', 'border-rose-300');
+          fIcon.className = 'w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+          fIcon.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          fHead.className = 'text-base sm:text-lg font-extrabold text-rose-900';
+          fHead.textContent = 'Incorrect Selection';
+          fSub.className = 'text-xs sm:text-sm font-semibold text-rose-800 mt-0.5';
+          fSub.textContent = `You chose ${item.options[chosen]}. The correct answer is ${item.options[item.correct]}.`;
+        }
+
+        document.getElementById('explanationEnglish').textContent = item.explanationEn;
+        document.getElementById('explanationAmharic').textContent = item.explanationAm;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Navigation Button States
+      document.getElementById('backBtn').disabled = index === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const skipBtn = document.getElementById('skipBtn');
+
+      if (index === quizData.length - 1) {
+        nextBtn.classList.add('hidden');
+        skipBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        if (isLocked) {
+          skipBtn.classList.add('hidden');
+        } else {
+          skipBtn.classList.remove('hidden');
+        }
+      }
+
+      updateNavigatorStyles();
+
+      if (shouldNarrate && narratorEnabled) {
+        const cleanOptions = item.options.map(opt => opt.replace(/^([A-D])\.\s*/, 'Option $1: ')).join('. ');
+        speakText(`Question ${item.id}. ${item.question}. ${cleanOptions}`);
+      }
+    }
+
+    // Handle Option Selection (Irreversible Lock + Instant Feedback + British Narration)
+    function handleOptionSelect(selectedOptIdx) {
+      if (userAnswers[currentIndex] !== null) return; // Enforce irreversibility
+
+      userAnswers[currentIndex] = selectedOptIdx;
+      skippedStatus[currentIndex] = false;
+
+      renderQuestion(currentIndex, false);
+
+      const item = quizData[currentIndex];
+      const isCorrect = selectedOptIdx === item.correct;
+      const correctLabel = item.options[item.correct].replace(/^([A-D])\.\s*/, 'Option $1, ');
+
+      if (narratorEnabled) {
+        if (isCorrect) {
+          speakText(`Correct! ${item.explanationEn}`);
+        } else {
+          speakText(`Incorrect. The correct answer is ${correctLabel}. ${item.explanationEn}`);
+        }
+      }
+    }
+
+    function goPrevious() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1, true);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1, true);
+      }
+    }
+
+    function skipQuestion() {
+      if (userAnswers[currentIndex] === null) {
+        skippedStatus[currentIndex] = true;
+      }
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1, true);
+      }
+    }
+
+    function calculateScore() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        if (userAnswers[idx] === item.correct) score++;
+      });
+      return score;
+    }
+
+    function getLetterGrade(percent) {
+      if (percent >= 90) return "A (Excellent)";
+      if (percent >= 80) return "B (Very Good)";
+      if (percent >= 70) return "C (Satisfactory)";
+      if (percent >= 50) return "D (Pass)";
+      return "F (Needs Review)";
+    }
+
+    // Submit Quiz & Populate Teacher Dashboard + Review
+    function submitQuiz() {
+      const score = calculateScore();
+      const total = quizData.length;
+      const percent = Math.round((score / total) * 100);
+      const unansweredCount = userAnswers.filter(a => a === null).length;
+      const gradeLabel = getLetterGrade(percent);
+      const timestamp = new Date().toLocaleString();
+
+      // Record in Teacher Dashboard
+      teacherRecords.unshift({
+        name: studentName,
+        id: studentId,
+        score: score,
+        total: total,
+        percent: percent,
+        grade: gradeLabel,
+        timestamp: timestamp
+      });
+
+      // Update Results Screen
+      document.getElementById('resultStudentBanner').textContent = `${studentName} — Final Results`;
+      document.getElementById('resultIdBanner').textContent = `Student ID: ${studentId} • Submitted on ${timestamp}`;
+      document.getElementById('finalScoreText').textContent = `${score} / ${total}`;
+      document.getElementById('finalPercentText').textContent = `${percent}%`;
+      document.getElementById('finalGradeText').textContent = gradeLabel;
+      document.getElementById('finalSkippedText').textContent = unansweredCount;
+
+      // Build Comprehensive Review List
+      const reviewContainer = document.getElementById('reviewListContainer');
+      reviewContainer.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === item.correct;
+        const statusBadge = chosen === null
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Unanswered</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+1)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Incorrect (0)</span>`;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-5 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : chosen === null ? 'border-amber-200 bg-amber-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-indigo-700">Question ${item.id} • ${item.lesson}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${item.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+              <span class="text-slate-500 font-semibold">Your Answer:</span>
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} ml-1">
+                ${chosen !== null ? item.options[chosen] : 'Not Answered'}
+              </span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-emerald-800 font-semibold">Correct Answer:</span>
+              <span class="font-bold text-emerald-900 ml-1">${item.options[item.correct]}</span>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 p-3 rounded-xl border border-slate-200/80 space-y-1.5">
+            <p><strong class="text-indigo-700">EN:</strong> ${item.explanationEn}</p>
+            <p class="amharic-text"><strong class="text-emerald-700">አማርኛ:</strong> ${item.explanationAm}</p>
+          </div>
+        `;
+        reviewContainer.appendChild(card);
+      });
+
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      speakText(`Congratulations ${studentName}. You have submitted your assessment. Your final score is ${score} out of 40, which is ${percent} percent.`);
+    }
+
+    // Email Score Feature to mesayferedegn2@gmail.com
+    function buildEmailBody() {
+      const score = calculateScore();
+      const total = quizData.length;
+      const percent = Math.round((score / total) * 100);
+      const grade = getLetterGrade(percent);
+      const unanswered = userAnswers.filter(a => a === null).length;
+
+      let lines = [
+        "GRADE 9 CITIZENSHIP EDUCATION - UNIT 3 ASSESSMENT RESULT",
+        "========================================================",
+        `Student Full Name : ${studentName}`,
+        `Student ID Number : ${studentId}`,
+        `Final Score       : ${score} / ${total} (${percent}%)`,
+        `Grade Evaluation  : ${grade}`,
+        `Unanswered Items  : ${unanswered}`,
+        `Submission Date   : ${new Date().toLocaleString()}`,
+        "========================================================",
+        "ITEM-BY-ITEM SUMMARY:"
+      ];
+
+      quizData.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const chosenLetter = chosen !== null ? String.fromCharCode(65 + chosen) : "Skipped";
+        const correctLetter = String.fromCharCode(65 + item.correct);
+        const mark = chosen === item.correct ? "[CORRECT]" : "[WRONG]";
+        lines.push(`Q${item.id}: Selected = ${chosenLetter} | Correct = ${correctLetter} ${mark}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const recipient = "mesayferedegn2@gmail.com";
+      const score = calculateScore();
+      const percent = Math.round((score / quizData.length) * 100);
+      const subject = encodeURIComponent(`Grade 9 Citizenship Unit 3 Quiz Score - ${studentName} (ID: ${studentId}) - ${score}/40 (${percent}%)`);
+      const body = encodeURIComponent(buildEmailBody());
+
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      showAlert(
+        "Email Client Opened",
+        `Your score report has been prepared for ${recipient}. Please click 'Send' in your email application to complete delivery.`,
+        "success"
+      );
+    }
+
+    function copyReportToClipboard() {
+      const text = buildEmailBody();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      showAlert(
+        "Copied to Clipboard",
+        "Your complete score summary has been copied. You can paste it directly into an email to mesayferedegn2@gmail.com.",
+        "success"
+      );
+    }
+
+    // Teacher Dashboard Modal Controls
+    function openTeacherModal() {
+      renderTeacherDashboard();
+      document.getElementById('teacherModal').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').classList.add('hidden');
+    }
+
+    function renderTeacherDashboard() {
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      document.getElementById('dashTotalStudents').textContent = teacherRecords.length;
+
+      if (teacherRecords.length === 0) {
+        document.getElementById('dashAvgScore').textContent = '0%';
+        document.getElementById('dashHighScore').textContent = '0 / 40';
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-400 text-sm">
+              No student submissions recorded yet in this session. Complete and submit the quiz to populate student results.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const avg = Math.round(teacherRecords.reduce((acc, r) => acc + r.percent, 0) / teacherRecords.length);
+      const high = Math.max(...teacherRecords.map(r => r.score));
+      document.getElementById('dashAvgScore').textContent = `${avg}%`;
+      document.getElementById('dashHighScore').textContent = `${high} / 40`;
+
+      teacherRecords.forEach((rec, i) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-mono text-xs text-indigo-700 font-semibold">${rec.id}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${rec.score} / ${rec.total}</td>
+          <td class="py-3 px-4 font-bold ${rec.percent >= 50 ? 'text-emerald-600' : 'text-rose-600'}">${rec.percent}%</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${rec.percent >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${rec.grade}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportTeacherCSV() {
+      if (teacherRecords.length === 0) {
+        showAlert("No Records to Export", "There are currently no submitted student scores to export.", "info");
+        return;
+      }
+      const headers = ["No", "Full Name", "ID Number", "Score", "Total", "Percentage", "Grade", "Timestamp"];
+      const rows = teacherRecords.map((r, i) => [
+        i + 1, `"${r.name}"`, `"${r.id}"`, r.score, r.total, `${r.percent}%`, `"${r.grade}"`, `"${r.timestamp}"`
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Grade9_Citizenship_Unit3_Results.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Reset for a new student attempt while preserving Teacher Dashboard history
+    function restartQuiz() {
+      window.speechSynthesis.cancel();
+      studentName = "";
+      studentId = "";
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      skippedStatus = new Array(quizData.length).fill(false);
+
+      document.getElementById('studentNameInput').value = "";
+      document.getElementById('studentIdInput').value = "";
+      hideAlert();
+
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('welcomeSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
